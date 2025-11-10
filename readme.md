@@ -1,10 +1,10 @@
-# 🏦 Bank of Apex — Full Monitoring, Dashboards & Slack Alerting
+# 🏦 Bank of Apex  Full Monitoring, Dashboards & Slack Alerting
 
 This repository contains a **demo banking web application** designed to demonstrate **modern observability practices** using **Prometheus**, **Grafana**, and optionally **Grafana Loki** for centralized logging.
 
 The application is a **Node.js/Express** service with:
 
-* a colorful banking-style UI,
+* a banking-style UI,
 * built-in Prometheus metrics,
 * structured JSON logs,
 * Kubernetes manifests to run the whole thing in a cluster,
@@ -620,7 +620,7 @@ This helps your latency/error rules actually see data.
 > Built with ❤️ by **@pasima** — empowering engineers to learn DevOps, CI/CD, and cloud-native monitoring.
 >
 > 📘 Connect & Learn More:
-> 💻 [GitHub](https://github.com/m-pasima) | 🌐 [Website](https://apexdigitalsolution.co.uk/) 
+> 💻 [GitHub](https://github.com/m-pasima) | 🌐 [Website](https://apexdigitalsolution.co.uk/)
 > 🛠️ “Observe everything. Automate wisely.”
 
 ---
