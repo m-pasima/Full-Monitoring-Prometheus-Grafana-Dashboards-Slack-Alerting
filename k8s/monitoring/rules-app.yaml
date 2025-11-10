@@ -1,0 +1,87 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: bank-of-apex-rules
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  groups:
+    - name: app
+      rules:
+        # 1) Your original 5xx alert
+        - alert: HighErrorRate
+          expr: sum(rate(http_request_duration_seconds_count{status_code=~"5.."}[5m])) > 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: High 5xx error rate
+            description: 5xx errors observed in the last 5 minutes
+
+        # 2) Your original p95 latency alert
+        - alert: P95HighLatency
+          expr: histogram_quantile(
+                  0.95,
+                  sum by (le) (rate(http_request_duration_seconds_bucket[5m]))
+                ) > 0.5
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: p95 latency > 500ms
+            description: App latency p95 above 500ms over the last 10 minutes
+
+        # 3) New: too many failed/denied transactions
+        #    Adjust label name if your code uses a different label for failed tx
+        - alert: HighTransactionFailures
+          expr: sum(rate(transactions_total{status=~"denied|invalid"}[5m])) > 3
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: High transaction failure rate
+            description: More than 3 denied/invalid transactions per 5 minutes were detected.
+
+        # 4) New: unusually high request volume (helps testing)
+        - alert: HighRequestRate
+          expr: sum(rate(http_request_duration_seconds_count[5m])) > 50
+          for: 2m
+          labels:
+            severity: info
+          annotations:
+            summary: High incoming request rate
+            description: The application is receiving more than 50 requests per 5 minutes.
+
+        # 5) New: App memory too high (Node process)
+        #    Tune the threshold to your container limit; here it's 300 MiB
+        - alert: AppMemoryHigh
+          expr: process_resident_memory_bytes > 300 * 1024 * 1024
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: App memory usage high
+            description: The bank-of-apex process is using more than 300MiB of memory.
+
+    - name: cluster-generic
+      rules:
+        # Your original cluster alert
+        - alert: PodCrashLooping
+          expr: rate(kube_pod_container_status_restarts_total[5m]) * 60 > 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Pod restarting frequently
+            description: Pod {{ $labels.pod }} restart rate too high
+
+        # Keep the test alert to validate Slack end-to-end
+        - alert: TestAlert
+          expr: vector(1)
+          for: 1m
+          labels:
+            severity: info
+          annotations:
+            summary: Test alert
+            description: This is a test alert for Slack

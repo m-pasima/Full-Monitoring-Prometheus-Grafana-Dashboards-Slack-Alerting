@@ -1,0 +1,49 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "HTTP RPS",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "sum(rate(http_request_duration_seconds_count[1m]))", "legendFormat": "rps"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Transfer Success Rate",
+      "gridPos": {"h": 5, "w": 6, "x": 6, "y": 0},
+      "targets": [
+        {"expr": "sum(rate(transactions_total{status=\"success\"}[5m])) / sum(rate(transactions_total[5m]))", "legendFormat": "success"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Latency (p95)",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 5},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p95"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Requests by Status",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 5},
+      "targets": [
+        {"expr": "sum(rate(http_request_duration_seconds_count[1m])) by (status_code)", "legendFormat": "{{status_code}}"}
+      ]
+    }
+  ],
+  "schemaVersion": 38,
+  "style": "dark",
+  "timezone": "",
+  "title": "Bank of Apex",
+  "version": 1,
+  "weekStart": ""
+}
+

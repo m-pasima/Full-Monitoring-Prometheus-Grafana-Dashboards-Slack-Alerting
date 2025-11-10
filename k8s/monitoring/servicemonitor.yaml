@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: bank-of-apex
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: bank-of-apex
+  namespaceSelector:
+    matchNames:
+      - bank-of-apex
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

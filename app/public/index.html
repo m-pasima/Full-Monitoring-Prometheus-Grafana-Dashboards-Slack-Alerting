@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank of Apex</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">⬤</div>
+        <span>Bank of Apex</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link active">Accounts</a>
+        <a href="#" class="nav-link">Transfers</a>
+        <a href="#" class="nav-link">Activity</a>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Welcome back</h1>
+          <p>Manage your money with clarity, speed, and confidence.</p>
+        </div>
+        <div class="hero-balance">
+          <div class="label">Total Balance</div>
+          <div class="value" id="total-balance">$0.00</div>
+        </div>
+      </section>
+
+      <section class="cards" id="accounts">
+        <!-- Accounts injected here -->
+      </section>
+
+      <section class="transfer">
+        <h2>Quick Transfer</h2>
+        <form id="transfer-form">
+          <div class="row">
+            <label for="from">From</label>
+            <select id="from"></select>
+          </div>
+          <div class="row">
+            <label for="to">To</label>
+            <select id="to"></select>
+          </div>
+          <div class="row">
+            <label for="amount">Amount</label>
+            <input id="amount" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn">Send</button>
+            <span id="result" class="result"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="activity">
+        <h2>Recent Activity</h2>
+        <div id="activity-list" class="activity-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© Bank of Apex</span>
+      <div class="footer-links">
+        <a href="/metrics" target="_blank">Metrics</a>
+        <a href="/healthz" target="_blank">Health</a>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
+
